@@ -1,0 +1,48 @@
+# HelpDesk AI
+
+A support-ticket backend built with Spring Boot. Users create tickets, agents handle them, and AI is used to categorize tickets, set their priority and suggest answers from a knowledge base.
+
+> **Status:** work in progress. Built as a learning and portfolio project.
+
+## Tech stack
+
+- Java 25, Spring Boot 4
+- PostgreSQL 17, Flyway, Spring Data JPA
+- Docker Compose for local development
+- JUnit 5 and Testcontainers
+
+## Roadmap
+
+- [x] Project setup with PostgreSQL via Docker Compose
+- [x] Database schema with Flyway migrations
+- [ ] REST API for tickets and comments
+- [ ] Authentication with JWT and roles (user, agent, admin)
+- [ ] Asynchronous ticket processing with Kafka
+- [ ] CI pipeline with GitHub Actions
+- [ ] AI ticket classification and suggested answers (Spring AI, RAG with pgvector)
+
+## Running locally
+
+**Requirements:** Java 25 and Docker.
+
+```bash
+./mvnw spring-boot:run
+```
+
+Spring Boot starts the PostgreSQL container from `compose.yaml` automatically, and Flyway creates the schema on startup.
+
+Health check: http://localhost:8080/actuator/health
+
+The database is available on `localhost:5433` (database, user and password: `helpdesk`). These are local development credentials only.
+
+## Running tests
+
+```bash
+./mvnw test
+```
+
+Integration tests run against a real PostgreSQL instance started by Testcontainers, so Docker must be running.
+
+## Database migrations
+
+Migrations live in `src/main/resources/db/migration` and are applied automatically by Flyway at startup. Applied migrations are never edited; every schema change is a new versioned file.
