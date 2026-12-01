@@ -29,17 +29,15 @@ public class TicketService {
     private final TicketRepository ticketRepository;
 
     public TicketResponse create(CreateTicketRequest request) {
-        User user = userRepository.findById(request.createdById()).orElse(null);
-        if (user == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-        }
+        User user = userRepository.findById(request.createdById())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found: " + request.createdById()));
 
         Ticket ticket = new Ticket(
                 request.title(),
                 request.description(),
                 request.priority(),
                 user);
-        Ticket savedTicket = ticketRepository.save(ticket);
+        Ticket savedTicket = ticketRepository.saveAndFlush(ticket);
         return TicketResponse.from(savedTicket);
     }
 
@@ -73,10 +71,11 @@ public class TicketService {
 
     public void delete(UUID id) {
         Ticket ticket = findTicket(id);
-        ticketRepository.deleteById(ticket.getId());
+        ticketRepository.delete(ticket);
     }
 
     private Ticket findTicket(UUID id) {
-        return ticketRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        return ticketRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+                "Ticket not found: " + id));
     }
 }

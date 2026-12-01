@@ -9,6 +9,6 @@ import jakarta.validation.constraints.Size;
  */
 public record UpdateTicketRequest(
         @Size(min = 1, max = 255) String title,
-        String description,
+        @Size(min = 1) String description,
         Priority priority) {
 }

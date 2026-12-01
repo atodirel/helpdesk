@@ -22,7 +22,6 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/tickets")
 @RequiredArgsConstructor
-@Valid
 public class TicketController {
 
     private final TicketService ticketService;
