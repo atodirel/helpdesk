@@ -1,0 +1,64 @@
+### Variables
+@baseUrl = http://localhost:8080/api/tickets
+@userId = 01a22e5f-204a-74fd-b015-af7ae1ca9b20
+
+### Create a ticket → expect 201
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "Printer not working",
+  "description": "The printer on floor 2 shows a paper jam error.",
+  "priority": "HIGH",
+  "createdById": "{{userId}}"
+}
+
+### Create with empty title → expect 400
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "",
+  "description": "Test",
+  "priority": "LOW",
+  "createdById": "{{userId}}"
+}
+
+### Get all → expect 200
+GET {{baseUrl}}
+
+### Get one → expect 200 (paste an id from the create response)
+GET {{baseUrl}}/01a23384-ad4f-72c4-80bf-440fd8143d18
+
+### Get a non-existing ticket → expect 404
+GET {{baseUrl}}/00000000-0000-0000-0000-000000000000
+
+### Change only the priority → expect 200, other fields unchanged
+PATCH {{baseUrl}}/01a23384-ad4f-72c4-80bf-440fd8143d18
+Content-Type: application/json
+
+{
+  "priority": "URGENT"
+}
+
+### Delete → expect 204
+DELETE {{baseUrl}}/01a23384-ad4f-72c4-80bf-440fd8143d18
+
+### Create with invalid priority → expect 400
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "Invalid priority test",
+  "description": "Priority value does not exist",
+  "priority": "SUPER",
+  "createdById": "{{userId}}"
+}
+
+### PATCH with empty description → expect 400
+PATCH {{baseUrl}}/01a23387-3f84-7117-a212-c5faaccd8afa
+Content-Type: application/json
+
+{
+  "description": ""
+}
