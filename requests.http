@@ -28,13 +28,13 @@ Content-Type: application/json
 GET {{baseUrl}}
 
 ### Get one → expect 200 (paste an id from the create response)
-GET {{baseUrl}}/01a23384-ad4f-72c4-80bf-440fd8143d18
+GET {{baseUrl}}/01a23387-3f84-7117-a212-c5faaccd8afa
 
 ### Get a non-existing ticket → expect 404
 GET {{baseUrl}}/00000000-0000-0000-0000-000000000000
 
 ### Change only the priority → expect 200, other fields unchanged
-PATCH {{baseUrl}}/01a23384-ad4f-72c4-80bf-440fd8143d18
+PATCH {{baseUrl}}/01a23387-3f84-7117-a212-c5faaccd8afa
 Content-Type: application/json
 
 {
@@ -42,7 +42,7 @@ Content-Type: application/json
 }
 
 ### Delete → expect 204
-DELETE {{baseUrl}}/01a23384-ad4f-72c4-80bf-440fd8143d18
+DELETE {{baseUrl}}/01a23387-3f84-7117-a212-c5faaccd8afa
 
 ### Create with invalid priority → expect 400
 POST {{baseUrl}}
@@ -56,7 +56,7 @@ Content-Type: application/json
 }
 
 ### PATCH with empty description → expect 400
-PATCH {{baseUrl}}/01a23387-3f84-7117-a212-c5faaccd8afa
+PATCH {{baseUrl}}/01a2373a-7aa2-741d-8d0d-ea5e4d6df74e
 Content-Type: application/json
 
 {
