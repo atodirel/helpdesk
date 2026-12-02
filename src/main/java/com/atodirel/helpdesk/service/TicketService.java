@@ -3,15 +3,14 @@ package com.atodirel.helpdesk.service;
 import com.atodirel.helpdesk.dto.CreateTicketRequest;
 import com.atodirel.helpdesk.dto.TicketResponse;
 import com.atodirel.helpdesk.dto.UpdateTicketRequest;
+import com.atodirel.helpdesk.exception.ResourceNotFoundException;
 import com.atodirel.helpdesk.model.Ticket;
 import com.atodirel.helpdesk.model.User;
 import com.atodirel.helpdesk.repository.TicketRepository;
 import com.atodirel.helpdesk.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.UUID;
@@ -30,7 +29,7 @@ public class TicketService {
 
     public TicketResponse create(CreateTicketRequest request) {
         User user = userRepository.findById(request.createdById())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found: " + request.createdById()));
+                .orElseThrow(() -> new ResourceNotFoundException("User ", request.createdById()));
 
         Ticket ticket = new Ticket(
                 request.title(),
@@ -75,7 +74,6 @@ public class TicketService {
     }
 
     private Ticket findTicket(UUID id) {
-        return ticketRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
-                "Ticket not found: " + id));
+        return ticketRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Ticket ", id));
     }
 }
