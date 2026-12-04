@@ -1,6 +1,7 @@
 ### Variables
 @baseUrl = http://localhost:8080/api/tickets
 @userId = 01a22e5f-204a-74fd-b015-af7ae1ca9b20
+@ticketId = 01a2435d-c6d2-7911-a7d0-b291740bb400
 
 ### Create a ticket → expect 201
 POST {{baseUrl}}
@@ -65,3 +66,40 @@ Content-Type: application/json
 
 ### GET with pagination and sorting → expect 200
 GET {{baseUrl}}?priority=HIGH&page=0&size=5&sort=createdAt,desc
+
+### Filter by status → expect 200, only OPEN tickets, totalElements about 200
+GET {{baseUrl}}?status=OPEN
+
+### Filter by status and priority → expect 200
+GET {{baseUrl}}?status=OPEN&priority=HIGH
+
+### Page size above the maximum → expect 200 with size 100, not 500
+GET {{baseUrl}}?size=500
+
+### Sort by a field that doesn't exist → expect 400, errors.sort
+GET {{baseUrl}}?sort=doesNotExist,asc
+
+### Invalid status value in the filter → expect 400
+GET {{baseUrl}}?status=WRONG
+
+### Valid status change OPEN → IN_PROGRESS → expect 200, status IN_PROGRESS
+PATCH {{baseUrl}}/{{ticketId}}/status
+Content-Type: application/json
+
+{
+  "status": "IN_PROGRESS"
+}
+
+### Invalid status change IN_PROGRESS → CLOSED → expect 409
+PATCH {{baseUrl}}/{{ticketId}}/status
+Content-Type: application/json
+
+{
+  "status": "CLOSED"
+}
+
+### Missing status in the body → expect 400
+PATCH {{baseUrl}}/{{ticketId}}/status
+Content-Type: application/json
+
+{}
