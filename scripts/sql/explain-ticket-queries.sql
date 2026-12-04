@@ -1,0 +1,4 @@
+EXPLAIN ANALYZE SELECT * FROM tickets WHERE status = 'OPEN';
+EXPLAIN ANALYZE SELECT * FROM tickets WHERE status = 'CLOSED';
+EXPLAIN ANALYZE SELECT * FROM tickets WHERE status = 'OPEN' AND priority = 'HIGH';
+EXPLAIN ANALYZE SELECT * FROM tickets WHERE priority = 'HIGH';

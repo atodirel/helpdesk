@@ -1,5 +1,6 @@
 package com.atodirel.helpdesk.model;
 
+import com.atodirel.helpdesk.exception.BusinessRuleException;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -31,7 +32,6 @@ public class Ticket {
     @Column(nullable = false)
     private String description;
 
-    @Setter
     @Column(name = "status", nullable = false)
     @Enumerated(EnumType.STRING)
     private TicketStatus status;
@@ -69,6 +69,13 @@ public class Ticket {
         this.priority = priority;
         this.createdBy = createdBy;
         this.status = TicketStatus.OPEN;
+    }
+
+    public void changeStatus(TicketStatus newStatus) {
+        if (!status.canTransitionTo(newStatus)) {
+            throw new BusinessRuleException("Cannot change ticket status from " + status + " to " + newStatus);
+        }
+        this.status = newStatus;
     }
 
     @Override
