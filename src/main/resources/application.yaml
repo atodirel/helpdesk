@@ -8,3 +8,7 @@ spring:
   web:
     error:
      include-message: always
+  data:
+    web:
+      pageable:
+        max-page-size: 100

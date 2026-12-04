@@ -35,6 +35,8 @@ Health check: http://localhost:8080/actuator/health
 
 The database is available on `localhost:5433` (database, user and password: `helpdesk`). These are local development credentials only.
 
+Test data for performance checks: scripts/sql/seed-test-tickets.sql
+
 ## Running tests
 
 ```bash

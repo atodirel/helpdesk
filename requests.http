@@ -62,3 +62,6 @@ Content-Type: application/json
 {
   "description": ""
 }
+
+### GET with pagination and sorting → expect 200
+GET {{baseUrl}}?priority=HIGH&page=0&size=5&sort=createdAt,desc
