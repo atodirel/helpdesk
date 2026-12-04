@@ -52,13 +52,6 @@ public class TicketService {
         return TicketResponse.from(ticket);
     }
 
-    @Transactional(readOnly = true)
-    public List<TicketResponse> getAll() {
-        return ticketRepository.findAll().stream()
-                .map(TicketResponse::from)
-                .toList();
-    }
-
     public TicketResponse update(UUID ticketId, UpdateTicketRequest updateRequest) {
         Ticket updatedTicket = findTicket(ticketId);
 
