@@ -5,7 +5,10 @@ import com.atodirel.helpdesk.dto.PageResponse;
 import com.atodirel.helpdesk.dto.TicketResponse;
 import com.atodirel.helpdesk.dto.UpdateTicketRequest;
 import com.atodirel.helpdesk.exception.ResourceNotFoundException;
-import com.atodirel.helpdesk.model.*;
+import com.atodirel.helpdesk.model.Priority;
+import com.atodirel.helpdesk.model.Ticket;
+import com.atodirel.helpdesk.model.TicketStatus;
+import com.atodirel.helpdesk.model.User;
 import com.atodirel.helpdesk.repository.TicketRepository;
 import com.atodirel.helpdesk.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -15,7 +18,6 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 import java.util.UUID;
 
 import static com.atodirel.helpdesk.repository.TicketSpecifications.hasPriority;

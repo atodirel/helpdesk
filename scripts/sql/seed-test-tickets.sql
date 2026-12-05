@@ -1,3 +1,16 @@
+-- Inserts 10,000 test tickets for query performance checks (EXPLAIN ANALYZE).
+-- Status distribution: about 90% CLOSED, 5% RESOLVED, 3% IN_PROGRESS, 2% OPEN.
+-- Priority: random.
+--
+-- Requires the dev users: start the app once with the "dev" profile first
+--   ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+--
+-- Run from the project root:
+--   docker exec -i helpdesk-postgres-1 psql -U helpdesk -d helpdesk < scripts/sql/seed-test-tickets.sql
+--
+-- Remove the test data:
+--   DELETE FROM tickets WHERE title LIKE 'Test ticket %';
+
 INSERT INTO tickets (id, title, description, status, priority, created_by)
 SELECT
     gen_random_uuid(),
