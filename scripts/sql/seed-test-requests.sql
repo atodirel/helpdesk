@@ -1,4 +1,4 @@
--- Inserts 10,000 test tickets for query performance checks (EXPLAIN ANALYZE).
+-- Inserts 10,000 test client requests for query performance checks (EXPLAIN ANALYZE).
 -- Status distribution: about 90% CLOSED, 5% RESOLVED, 3% IN_PROGRESS, 2% OPEN.
 -- Priority: random.
 --
@@ -6,15 +6,15 @@
 --   ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
 --
 -- Run from the project root:
---   docker exec -i helpdesk-postgres-1 psql -U helpdesk -d helpdesk < scripts/sql/seed-test-tickets.sql
+--   docker exec -i helpdesk-postgres-1 psql -U helpdesk -d helpdesk < scripts/sql/seed-test-requests.sql
 --
 -- Remove the test data:
---   DELETE FROM tickets WHERE title LIKE 'Test ticket %';
+--   DELETE FROM client requests WHERE title LIKE 'Test client request %';
 
-INSERT INTO tickets (id, title, description, status, priority, created_by)
+INSERT INTO client requests (id, title, description, status, priority, created_by)
 SELECT
     gen_random_uuid(),
-    'Test ticket ' || n,
+    'Test client request ' || n,
     'Generated for EXPLAIN tests',
     CASE
         WHEN n % 50 = 0 THEN 'OPEN'
@@ -26,4 +26,4 @@ SELECT
     (SELECT id FROM users WHERE email = 'user@helpdesk.local')
 FROM generate_series(1, 10000) AS n;
 
-ANALYZE tickets;
+ANALYZE client requestas;

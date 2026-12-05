@@ -23,8 +23,8 @@ public class Comment {
     private UUID id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "ticket_id", nullable = false)
-    private Ticket ticket;
+    @JoinColumn(name = "client_request_id", nullable = false)
+    private ClientRequest clientRequest;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "author_id", nullable = false)
@@ -41,8 +41,8 @@ public class Comment {
     protected Comment() {
     }
 
-    public Comment(Ticket ticket, User author, String body) {
-        this.ticket = ticket;
+    public Comment(ClientRequest clientRequest, User author, String body) {
+        this.clientRequest = clientRequest;
         this.author = author;
         this.body = body;
     }

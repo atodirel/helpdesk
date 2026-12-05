@@ -4,13 +4,13 @@ package com.atodirel.helpdesk.model;
  * @author atodirel
  * @since 11/30/2026
  */
-public enum TicketStatus {
+public enum RequestStatus {
     OPEN,
     IN_PROGRESS,
     RESOLVED,
     CLOSED;
 
-    public boolean canTransitionTo(TicketStatus target){
+    public boolean canTransitionTo(RequestStatus target){
         return switch (this) {
             case OPEN -> target == IN_PROGRESS || target == CLOSED;
             case IN_PROGRESS -> target == RESOLVED || target == OPEN;

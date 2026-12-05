@@ -5,7 +5,7 @@ package com.atodirel.helpdesk.model;
  * @since 11/30/2026
  */
 public enum Role {
-    USER,
-    AGENT,
+    CLIENT,
+    STAFF,
     ADMIN
 }
