@@ -29,13 +29,13 @@ Content-Type: application/json
 GET {{baseUrl}}
 
 ### Get one → expect 200 (paste an id from the create response)
-GET {{baseUrl}}/01a23387-3f84-7117-a212-c5faaccd8afa
+GET {{baseUrl}}/c441703f-9cb2-48ab-8b91-57b99fe514fc
 
 ### Get a non-existing clientRequest → expect 404
 GET {{baseUrl}}/00000000-0000-0000-0000-000000000000
 
 ### Change only the priority → expect 200, other fields unchanged
-PATCH {{baseUrl}}/01a23387-3f84-7117-a212-c5faaccd8afa
+PATCH {{baseUrl}}/c441703f-9cb2-48ab-8b91-57b99fe514fc
 Content-Type: application/json
 
 {
@@ -43,7 +43,7 @@ Content-Type: application/json
 }
 
 ### Delete → expect 204
-DELETE {{baseUrl}}/01a23387-3f84-7117-a212-c5faaccd8afa
+DELETE {{baseUrl}}/c441703f-9cb2-48ab-8b91-57b99fe514fc
 
 ### Create with invalid priority → expect 400
 POST {{baseUrl}}
@@ -57,7 +57,7 @@ Content-Type: application/json
 }
 
 ### PATCH with empty description → expect 400
-PATCH {{baseUrl}}/01a2373a-7aa2-741d-8d0d-ea5e4d6df74e
+PATCH {{baseUrl}}/876f1573-4719-415a-93c8-63b10ef2f646
 Content-Type: application/json
 
 {

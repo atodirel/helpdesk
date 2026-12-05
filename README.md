@@ -1,6 +1,6 @@
 # HelpDesk AI
 
-A support-ticket backend built with Spring Boot. Users create tickets, agents handle them, and AI is used to categorize tickets, set their priority and suggest answers from a knowledge base.
+A support-client-request backend built with Spring Boot. Users create requests, agents handle them, and AI is used to categorize requests, set their priority and suggest answers from a knowledge base.
 
 > **Status:** work in progress. Built as a learning and portfolio project.
 
@@ -15,10 +15,10 @@ A support-ticket backend built with Spring Boot. Users create tickets, agents ha
 
 - [x] Project setup with PostgreSQL via Docker Compose
 - [x] Database schema with Flyway migrations
-- [x] REST API for tickets: create, read, update (PATCH), delete
+- [x] REST API for requests: create, read, update (PATCH), delete
 - [x] Pagination, sorting and filtering by status and priority
 - [x] Consistent error responses with `ProblemDetail` (RFC 9457)
-- [x] Ticket status transitions enforced in the domain model (invalid → 409)
+- [x] Requests status transitions enforced in the domain model (invalid → 409)
 - [x] Index usage measured with `EXPLAIN ANALYZE` on 10,000 rows (`scripts/sql`)
 - [ ] REST API for comments
 - [ ] Authentication with JWT and roles
@@ -40,7 +40,7 @@ Health check: http://localhost:8080/actuator/health
 
 The database is available on `localhost:5433` (database, user and password: `helpdesk`). These are local development credentials only.
 
-Test data for performance checks: scripts/sql/seed-test-tickets.sql
+Test data for performance checks: scripts/sql/seed-test-requests.sql
 
 ## Running tests
 
