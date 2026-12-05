@@ -12,5 +12,5 @@ import java.util.UUID;
  */
 public interface CommentRepository extends JpaRepository<Comment, UUID> {
 
-    List<Comment> findByTicketIdOrderByCreatedAtAsc(UUID ticketId);
+    List<Comment> findByClientRequestIdOrderByCreatedAtAsc(UUID clientRequestId);
 }

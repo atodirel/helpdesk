@@ -26,8 +26,8 @@ public class DevDataConfig {
                 return;
             }
             userRepository.saveAll(List.of(
-                    new User("Dev User", "user@helpdesk.local", "not-a-real-hash", Role.USER),
-                    new User("Dev Agent", "agent@helpdesk.local", "not-a-real-hash", Role.AGENT)
+                    new User("Dev Client", "client@spasalon.local", "not-a-real-hash", Role.CLIENT),
+                    new User("Dev Staff", "staff@spasalon.local", "not-a-real-hash", Role.STAFF)
             ));
         };
     }

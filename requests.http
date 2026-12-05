@@ -1,9 +1,9 @@
 ### Variables
-@baseUrl = http://localhost:8080/api/tickets
+@baseUrl = http://localhost:8080/api/clientRequests
 @userId = 01a22e5f-204a-74fd-b015-af7ae1ca9b20
-@ticketId = 01a2435d-c6d2-7911-a7d0-b291740bb400
+@clientRequestId = 01a2435d-c6d2-7911-a7d0-b291740bb400
 
-### Create a ticket → expect 201
+### Create a clientRequest → expect 201
 POST {{baseUrl}}
 Content-Type: application/json
 
@@ -31,7 +31,7 @@ GET {{baseUrl}}
 ### Get one → expect 200 (paste an id from the create response)
 GET {{baseUrl}}/01a23387-3f84-7117-a212-c5faaccd8afa
 
-### Get a non-existing ticket → expect 404
+### Get a non-existing clientRequest → expect 404
 GET {{baseUrl}}/00000000-0000-0000-0000-000000000000
 
 ### Change only the priority → expect 200, other fields unchanged
@@ -67,7 +67,7 @@ Content-Type: application/json
 ### GET with pagination and sorting → expect 200
 GET {{baseUrl}}?priority=HIGH&page=0&size=5&sort=createdAt,desc
 
-### Filter by status → expect 200, only OPEN tickets, totalElements about 200
+### Filter by status → expect 200, only OPEN clientRequests, totalElements about 200
 GET {{baseUrl}}?status=OPEN
 
 ### Filter by status and priority → expect 200
@@ -83,7 +83,7 @@ GET {{baseUrl}}?sort=doesNotExist,asc
 GET {{baseUrl}}?status=WRONG
 
 ### Valid status change OPEN → IN_PROGRESS → expect 200, status IN_PROGRESS
-PATCH {{baseUrl}}/{{ticketId}}/status
+PATCH {{baseUrl}}/{{clientRequestId}}/status
 Content-Type: application/json
 
 {
@@ -91,7 +91,7 @@ Content-Type: application/json
 }
 
 ### Invalid status change IN_PROGRESS → CLOSED → expect 409
-PATCH {{baseUrl}}/{{ticketId}}/status
+PATCH {{baseUrl}}/{{clientRequestId}}/status
 Content-Type: application/json
 
 {
@@ -99,7 +99,7 @@ Content-Type: application/json
 }
 
 ### Missing status in the body → expect 400
-PATCH {{baseUrl}}/{{ticketId}}/status
+PATCH {{baseUrl}}/{{clientRequestId}}/status
 Content-Type: application/json
 
 {}

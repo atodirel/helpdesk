@@ -11,7 +11,7 @@ import java.util.UUID;
  * @author atodirel
  * @since 11/30/2026
  */
-public record CreateTicketRequest(
+public record CreateRequestDto(
         @NotBlank @Size(max = 255) String title,
         @NotBlank String description,
         @NotNull Priority priority,

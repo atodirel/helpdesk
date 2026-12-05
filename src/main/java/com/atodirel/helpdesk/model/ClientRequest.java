@@ -16,9 +16,9 @@ import java.util.UUID;
  * @since 11/29/2026
  */
 @Entity
-@Table(name = "tickets")
+@Table(name = "client_requests")
 @Getter
-public class Ticket {
+public class ClientRequest {
 
     @Id
     @UuidGenerator(style = UuidGenerator.Style.VERSION_7)
@@ -34,7 +34,7 @@ public class Ticket {
 
     @Column(name = "status", nullable = false)
     @Enumerated(EnumType.STRING)
-    private TicketStatus status;
+    private RequestStatus status;
 
     @Setter
     @Column(nullable = false)
@@ -61,19 +61,19 @@ public class Ticket {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
-    protected Ticket() {}
+    protected ClientRequest() {}
 
-    public Ticket(String title, String description, Priority priority, User createdBy) {
+    public ClientRequest(String title, String description, Priority priority, User createdBy) {
         this.title = title;
         this.description = description;
         this.priority = priority;
         this.createdBy = createdBy;
-        this.status = TicketStatus.OPEN;
+        this.status = RequestStatus.OPEN;
     }
 
-    public void changeStatus(TicketStatus newStatus) {
+    public void changeStatus(RequestStatus newStatus) {
         if (!status.canTransitionTo(newStatus)) {
-            throw new BusinessRuleException("Cannot change ticket status from " + status + " to " + newStatus);
+            throw new BusinessRuleException("Cannot change client request status from " + status + " to " + newStatus);
         }
         this.status = newStatus;
     }
