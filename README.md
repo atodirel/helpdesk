@@ -15,11 +15,16 @@ A support-ticket backend built with Spring Boot. Users create tickets, agents ha
 
 - [x] Project setup with PostgreSQL via Docker Compose
 - [x] Database schema with Flyway migrations
-- [ ] REST API for tickets and comments
-- [ ] Authentication with JWT and roles (user, agent, admin)
-- [ ] Asynchronous ticket processing with Kafka
+- [x] REST API for tickets: create, read, update (PATCH), delete
+- [x] Pagination, sorting and filtering by status and priority
+- [x] Consistent error responses with `ProblemDetail` (RFC 9457)
+- [x] Ticket status transitions enforced in the domain model (invalid → 409)
+- [x] Index usage measured with `EXPLAIN ANALYZE` on 10,000 rows (`scripts/sql`)
+- [ ] REST API for comments
+- [ ] Authentication with JWT and roles
+- [ ] Asynchronous processing with Kafka
 - [ ] CI pipeline with GitHub Actions
-- [ ] AI ticket classification and suggested answers (Spring AI, RAG with pgvector)
+- [ ] AI features with Spring AI and RAG (pgvector)
 
 ## Running locally
 
