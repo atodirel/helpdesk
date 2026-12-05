@@ -1,0 +1,6 @@
+ALTER INDEX idx_comments_ticket_id RENAME TO idx_comments_client_request_id;
+ALTER TABLE client_requests RENAME CONSTRAINT tickets_pkey TO client_requests_pkey;
+ALTER TABLE client_requests RENAME CONSTRAINT tickets_priority_check TO client_requests_priority_check;
+ALTER TABLE client_requests RENAME CONSTRAINT tickets_created_by_fkey TO client_requests_created_by_fkey;
+ALTER TABLE client_requests RENAME CONSTRAINT tickets_assigned_to_fkey TO client_requests_assigned_to_fkey;
+ALTER TABLE comments RENAME CONSTRAINT comments_ticket_id_fkey TO comments_client_request_id_fkey;

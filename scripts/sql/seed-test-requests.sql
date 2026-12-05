@@ -23,7 +23,7 @@ SELECT
         ELSE 'CLOSED'
         END,
     (ARRAY['LOW', 'MEDIUM', 'HIGH', 'URGENT'])[1 + floor(random() * 4)::int],
-    (SELECT id FROM users WHERE email = 'user@helpdesk.local')
+    (SELECT id FROM users WHERE email = 'client@spasalon.local')
 FROM generate_series(1, 10000) AS n;
 
 ANALYZE client requestas;

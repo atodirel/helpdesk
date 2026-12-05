@@ -80,7 +80,7 @@ public class ClientRequest {
 
     @Override
     public String toString() {
-        return "Ticket{" +
+        return "ClientRequest{" +
                 "id=" + id +
                 ", title='" + title + '\'' +
                 ", description='" + description + '\'' +

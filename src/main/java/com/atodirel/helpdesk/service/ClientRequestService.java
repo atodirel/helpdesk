@@ -88,6 +88,6 @@ public class ClientRequestService {
     }
 
     private ClientRequest findClientRequest(UUID id) {
-        return clientRequestRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("ClientRequest", id));
+        return clientRequestRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Client request", id));
     }
 }

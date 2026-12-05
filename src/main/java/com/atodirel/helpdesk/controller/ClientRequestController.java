@@ -22,7 +22,7 @@ import java.util.UUID;
  * @since 12/1/2026
  */
 @RestController
-@RequestMapping("/api/clientRequests")
+@RequestMapping("/api/client-requests")
 @RequiredArgsConstructor
 public class ClientRequestController {
 
