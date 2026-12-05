@@ -1,5 +1,5 @@
 ### Variables
-@baseUrl = http://localhost:8080/api/clientRequests
+@baseUrl = http://localhost:8080/api/client-requests
 @userId = 01a22e5f-204a-74fd-b015-af7ae1ca9b20
 @clientRequestId = 01a2435d-c6d2-7911-a7d0-b291740bb400
 

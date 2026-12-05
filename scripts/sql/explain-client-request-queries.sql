@@ -1,9 +1,9 @@
 -- Index usage on the client requests table, measured with EXPLAIN ANALYZE.
 -- Data: 10,000 rows from seed-test-requests.sql (about 90% CLOSED, 2% OPEN), after ANALYZE.
--- Index: idx_requests_status_priority on (status, priority).
+-- Index: idx_client_requests_status_priority on (status, priority).
 
 EXPLAIN ANALYZE SELECT * FROM client_requests WHERE status = 'OPEN';
--- Bitmap Index Scan on idx_requests_status_priority: 209 rows, 0.443 ms
+-- Bitmap Index Scan on idx_client_requests_status_priority: 209 rows, 0.443 ms
 -- Uses the index: OPEN is about 2% of the rows (high selectivity).
 
 EXPLAIN ANALYZE SELECT * FROM client_requests WHERE status = 'CLOSED';
@@ -12,7 +12,7 @@ EXPLAIN ANALYZE SELECT * FROM client_requests WHERE status = 'CLOSED';
 -- so reading the whole table is cheaper than going through the index (low selectivity).
 
 EXPLAIN ANALYZE SELECT * FROM client_requests WHERE status = 'OPEN' AND priority = 'HIGH';
--- Bitmap Index Scan on idx_requests_status_priority: 53 rows, 0.317 ms
+-- Bitmap Index Scan on idx_client_requests_status_priority: 53 rows, 0.317 ms
 -- Uses both columns of the index; fewest rows and the fastest of the four.
 
 EXPLAIN ANALYZE SELECT * FROM client_requests WHERE priority = 'HIGH';
